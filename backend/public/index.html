@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discussion Forum</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">DF</div>
+          <div>
+            <h1>Discussion Forum</h1>
+            <p>Questions, ideas, and replies in one place.</p>
+          </div>
+        </div>
+
+        <section class="panel auth-panel">
+          <div class="tabs" role="tablist" aria-label="Authentication">
+            <button class="tab active" id="loginTab" type="button">Login</button>
+            <button class="tab" id="registerTab" type="button">Register</button>
+          </div>
+
+          <form id="authForm" class="form">
+            <label id="nameField" class="field hidden">
+              <span>Name</span>
+              <input id="nameInput" type="text" autocomplete="name" />
+            </label>
+
+            <label class="field">
+              <span>Email</span>
+              <input id="emailInput" type="email" autocomplete="email" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input id="passwordInput" type="password" autocomplete="current-password" required />
+            </label>
+
+            <button class="primary-button" type="submit" id="authButton">Login</button>
+          </form>
+        </section>
+
+        <section class="panel user-panel hidden" id="userPanel">
+          <p class="eyebrow">Signed in</p>
+          <h2 id="currentUserName">User</h2>
+          <p id="currentUserEmail"></p>
+          <button class="ghost-button" type="button" id="logoutButton">Logout</button>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Forum Feed</p>
+            <h2>Latest Discussions</h2>
+          </div>
+          <div class="feed-tools">
+            <label class="search-field" aria-label="Search discussions">
+              <span>Search</span>
+              <input id="searchInput" type="search" placeholder="Find topic or keyword" />
+            </label>
+            <button class="secondary-button" type="button" id="refreshButton">Refresh</button>
+          </div>
+        </header>
+
+        <section class="composer panel">
+          <form id="postForm">
+            <input id="postTitle" type="text" placeholder="Post title" maxlength="120" />
+            <textarea id="postContent" rows="5" placeholder="Write your discussion..."></textarea>
+            <label class="media-picker">
+              <span>Attach photo or video</span>
+              <input id="postMedia" type="file" accept="image/*,video/*" />
+            </label>
+            <div class="composer-actions">
+              <span id="composerHint">Login to create a post.</span>
+              <button class="primary-button" type="submit">Publish</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="message" class="message hidden"></div>
+        <section id="postsList" class="posts-list"></section>
+      </main>
+
+      <aside class="detail-panel" id="detailPanel">
+        <div class="detail-empty" id="detailEmpty">
+          <p class="eyebrow">Select Post</p>
+          <h2>Open a discussion to read and reply.</h2>
+        </div>
+
+        <div class="detail-content hidden" id="detailContent">
+          <div class="detail-header">
+            <button class="icon-button" type="button" id="closeDetailButton" aria-label="Close detail">x</button>
+          </div>
+          <article>
+            <p class="eyebrow" id="detailAuthor"></p>
+            <h2 id="detailTitle"></h2>
+            <p id="detailBody"></p>
+            <div id="detailMedia" class="detail-media"></div>
+          </article>
+
+          <div class="reaction-bar" id="detailReactions"></div>
+
+          <div class="owner-actions hidden" id="ownerActions">
+            <button class="secondary-button" type="button" id="editPostButton">Edit</button>
+            <button class="danger-button" type="button" id="deletePostButton">Delete</button>
+          </div>
+
+          <section class="comments">
+            <div class="comments-header">
+              <h3>Comments</h3>
+              <span id="commentCount">0</span>
+            </div>
+
+            <form id="commentForm" class="comment-form">
+              <textarea id="commentContent" rows="3" placeholder="Add a comment"></textarea>
+              <button class="primary-button" type="submit">Reply</button>
+            </form>
+
+            <div id="commentsList" class="comments-list"></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <div class="modal-backdrop hidden" id="editModal">
+      <form class="modal" id="editForm">
+        <h2>Edit Post</h2>
+        <label class="field">
+          <span>Title</span>
+          <input id="editTitle" type="text" maxlength="120" />
+        </label>
+        <label class="field">
+          <span>Content</span>
+          <textarea id="editContent" rows="6"></textarea>
+        </label>
+        <label class="media-picker">
+          <span>Replace photo or video</span>
+          <input id="editMedia" type="file" accept="image/*,video/*" />
+        </label>
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" id="cancelEditButton">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
